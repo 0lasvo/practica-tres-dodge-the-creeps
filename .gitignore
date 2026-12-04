@@ -1,4 +1,4 @@
-.import
-logs/
 # Carpeta interna de Godot (no se sube)
 .godot/
+# Archivos temporales
+*.tmp

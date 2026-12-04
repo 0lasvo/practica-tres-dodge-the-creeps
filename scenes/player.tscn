@@ -1,0 +1,70 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/player.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/art/playerGrey_walk1.png" id="2_walk1"]
+[ext_resource type="Texture2D" path="res://assets/art/playerGrey_walk2.png" id="3_walk2"]
+[ext_resource type="Texture2D" path="res://assets/art/playerGrey_up1.png" id="4_up1"]
+[ext_resource type="Texture2D" path="res://assets/art/playerGrey_up2.png" id="5_up2"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_player"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_walk1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_walk2")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_up1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_up2")
+}],
+"loop": true,
+"name": &"up",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_player"]
+radius = 26.0
+height = 66.0
+
+[sub_resource type="Curve" id="Curve_trail"]
+_data = [Vector2(0, 0.5), 0.0, 0.0, 0, 0, Vector2(1, 0.32), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_trail"]
+colors = PackedColorArray(1, 1, 1, 0.5, 1, 1, 1, 0)
+
+[node name="Player" type="Area2D" groups=["player"]]
+z_index = 10
+script = ExtResource("1_script")
+metadata/_edit_group_ = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_player")
+animation = &"walk"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_player")
+
+[node name="Trail" type="CPUParticles2D" parent="."]
+z_index = -1
+amount = 10
+speed_scale = 2.0
+local_coords = false
+texture = ExtResource("2_walk1")
+gravity = Vector2(0, 0)
+scale_amount_min = 0.75
+scale_amount_max = 0.75
+scale_amount_curve = SubResource("Curve_trail")
+color_ramp = SubResource("Gradient_trail")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
