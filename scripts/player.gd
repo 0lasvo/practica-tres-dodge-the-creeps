@@ -1,5 +1,5 @@
 extends Area2D
-## Jugador: se mueve con flechas/WASD, se anima según la dirección
+## Jugador (caballero): se mueve con flechas/WASD, se anima en 4 direcciones
 ## y emite la señal "hit" cuando un enemigo (RigidBody2D) lo toca.
 
 signal hit
@@ -7,6 +7,7 @@ signal hit
 @export var speed := 400  ## Velocidad de movimiento (pixeles/segundo).
 
 var screen_size: Vector2  ## Tamaño de la ventana, para no salir de la pantalla.
+var facing := "down"      ## Última dirección: "down", "up", "left" o "right".
 
 
 func _ready() -> void:
@@ -29,21 +30,17 @@ func _process(delta: float) -> void:
 	if velocity.length() > 0:
 		# Normalizar evita que en diagonal se mueva más rápido.
 		velocity = velocity.normalized() * speed
-		$AnimatedSprite2D.play()
+		# Recordar hacia dónde mira para usar la animación correcta.
+		if velocity.x != 0:
+			facing = "right" if velocity.x > 0 else "left"
+		else:
+			facing = "down" if velocity.y > 0 else "up"
+		$AnimatedSprite2D.play("walk_" + facing)
 	else:
-		$AnimatedSprite2D.stop()
+		$AnimatedSprite2D.play("idle_" + facing)
 
 	position += velocity * delta
 	position = position.clamp(Vector2.ZERO, screen_size)
-
-	# Elegir animación y voltear el sprite según la dirección.
-	if velocity.x != 0:
-		$AnimatedSprite2D.animation = "walk"
-		$AnimatedSprite2D.flip_v = false
-		$AnimatedSprite2D.flip_h = velocity.x < 0
-	elif velocity.y != 0:
-		$AnimatedSprite2D.animation = "up"
-		$AnimatedSprite2D.flip_v = velocity.y > 0
 
 
 ## Coloca al jugador en la posición inicial y lo activa.

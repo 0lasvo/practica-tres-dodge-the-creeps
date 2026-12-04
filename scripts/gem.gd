@@ -14,8 +14,8 @@ func _ready() -> void:
 	$LifeTimer.start(lifetime)
 	# Pequeña animación de "latido" para llamar la atención.
 	var pulse := create_tween().set_loops()
-	pulse.tween_property($AnimatedSprite2D, "scale", Vector2(0.6, 0.6), 0.4)
-	pulse.tween_property($AnimatedSprite2D, "scale", Vector2(0.5, 0.5), 0.4)
+	pulse.tween_property($AnimatedSprite2D, "scale", Vector2(3.5, 3.5), 0.4)
+	pulse.tween_property($AnimatedSprite2D, "scale", Vector2(3.0, 3.0), 0.4)
 
 
 func _process(_delta: float) -> void:

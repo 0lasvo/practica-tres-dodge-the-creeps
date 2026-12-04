@@ -1,18 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/gem.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://assets/icon.png" id="2_gem"]
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_gem"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("2_gem")
-}],
-"loop": true,
-"name": &"default",
-"speed": 5.0
-}]
+[ext_resource type="SpriteFrames" path="res://assets/art/gem_frames.tres" id="2_frames"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_gem"]
 radius = 22.0
@@ -22,8 +11,8 @@ z_index = 5
 script = ExtResource("1_script")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
-scale = Vector2(0.5, 0.5)
-sprite_frames = SubResource("SpriteFrames_gem")
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("2_frames")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_gem")

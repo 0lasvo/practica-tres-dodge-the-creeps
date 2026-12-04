@@ -57,7 +57,8 @@ func _on_mob_timer_timeout() -> void:
 	# Dirección perpendicular al camino (hacia adentro) con algo de azar.
 	var direction := mob_spawn_location.rotation + PI / 2
 	direction += randf_range(-PI / 4, PI / 4)
-	mob.rotation = direction
+	# Nota: a diferencia del tutorial no se rota el mob, porque los sprites son
+	# de vista cenital; mob.gd elige la animación según la dirección.
 
 	# Velocidad aleatoria en esa dirección.
 	var velocity := Vector2(randf_range(150.0, 250.0), 0.0)
